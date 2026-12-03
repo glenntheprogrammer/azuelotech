@@ -129,28 +129,26 @@
             Get Started
           </a>
 
-          <button id="mobile-menu-btn" type="button" aria-label="Toggle Navigation Menu" aria-expanded="false" class="md:hidden p-2.5 rounded-xl text-emerald-900 hover:bg-emerald-50 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path>
-            </svg>
-            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
+          <button id="mobile-menu-btn" type="button" aria-label="Toggle Navigation Menu" aria-expanded="false" class="md:hidden p-2.5 rounded-xl text-black focus:outline-none">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3.5" y="4.5" width="17" height="15" rx="2"></rect>
+              <path stroke-linecap="round" d="M9 4.5v15"></path>
             </svg>
           </button>
         </div>
       </div>
     </div>
 
-    <!-- Mobile Navigation Drawer (Darker Emerald Green) -->
-    <div id="mobile-menu" class="hidden md:hidden bg-emerald-900 border-b border-emerald-700 px-4 pt-2 pb-6 space-y-1.5 shadow-lg">
-      <a href="#home" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-base font-semibold text-white hover:bg-emerald-800 transition-colors">Home</a>
-      <a href="#foundation" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-base font-semibold text-white hover:bg-emerald-800 transition-colors">Foundation</a>
-      <a href="#about" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-base font-semibold text-white hover:bg-emerald-800 transition-colors">About</a>
-      <a href="#services" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-base font-semibold text-white hover:bg-emerald-800 transition-colors">Services</a>
-      <a href="#products" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-base font-semibold text-white hover:bg-emerald-800 transition-colors">Products</a>
-      <a href="#contact" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-base font-semibold text-white hover:bg-emerald-800 transition-colors">Contact</a>
+    <!-- White Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-6 space-y-1.5 shadow-lg">
+      <a href="#home" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-base font-semibold text-slate-800 hover:bg-emerald-50 transition-colors">Home</a>
+      <a href="#foundation" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-base font-semibold text-slate-800 hover:bg-emerald-50 transition-colors">Foundation</a>
+      <a href="#about" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-base font-semibold text-slate-800 hover:bg-emerald-50 transition-colors">About</a>
+      <a href="#services" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-base font-semibold text-slate-800 hover:bg-emerald-50 transition-colors">Services</a>
+      <a href="#products" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-base font-semibold text-slate-800 hover:bg-emerald-50 transition-colors">Products</a>
+      <a href="#contact" class="mobile-nav-link block px-3.5 py-2.5 rounded-xl text-base font-semibold text-slate-800 hover:bg-emerald-50 transition-colors">Contact</a>
       <div class="pt-3">
-        <a href="#contact" class="mobile-nav-link block w-full text-center px-5 py-3 text-sm font-bold text-emerald-950 bg-white hover:bg-emerald-50 rounded-xl shadow-sm transition-colors">
+        <a href="#contact" class="mobile-nav-link block w-full text-center px-5 py-3 text-sm font-bold text-white bg-brand hover:bg-brand-hover rounded-xl shadow-sm transition-colors">
           Get Started
         </a>
       </div>
@@ -168,7 +166,7 @@
         <!-- Hero Content: Value Proposition, CTAs & Trust Metrics -->
         <div class="max-w-5xl mx-auto space-y-6">
         
-          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pink-50 border border-pink-200 text-[#D4148E] text-xs font-semibold tracking-wide">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-black text-xs font-semibold tracking-wide">
             <span class="w-2 h-2 rounded-full bg-[#D4148E] status-pulse"></span>
             <span>Enterprise Web &amp; Cloud Engineering &bull; Negros Occidental, PH</span>
           </div>
@@ -808,17 +806,11 @@
       // -------------------------------------------------------------------
       const mobileMenuBtn = document.getElementById('mobile-menu-btn');
       const mobileMenu = document.getElementById('mobile-menu');
-      const iconOpen = document.getElementById('menu-icon-open');
-      const iconClose = document.getElementById('menu-icon-close');
 
       function setMobileMenuOpen(isOpen) {
         if (!mobileMenu || !mobileMenuBtn) return;
         mobileMenu.classList.toggle('hidden', !isOpen);
         mobileMenuBtn.setAttribute('aria-expanded', String(isOpen));
-        if (iconOpen && iconClose) {
-          iconOpen.classList.toggle('hidden', isOpen);
-          iconClose.classList.toggle('hidden', !isOpen);
-        }
       }
 
       if (mobileMenuBtn) {
