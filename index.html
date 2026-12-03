@@ -93,6 +93,31 @@
     .status-pulse {
       animation: subtlePulse 2.4s infinite ease-in-out;
     }
+
+    .hero-word {
+      display: inline-block;
+      opacity: 0;
+      animation: heroWordReveal 500ms ease-out forwards;
+      animation-delay: var(--word-delay, 0ms);
+    }
+
+    @keyframes heroWordReveal {
+      from {
+        opacity: 0;
+        transform: translateY(0.3em);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-word {
+        animation: none;
+        opacity: 1;
+      }
+    }
   </style>
 </head>
 <body class="antialiased bg-white text-slate-900 selection:bg-emerald-600 selection:text-white">
@@ -172,7 +197,13 @@
           </div>
 
           <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-extrabold text-slate-900 leading-[1.12]">
-            Custom Web Applications Built for <span class="text-brand">Modern Organizations</span>
+            <span class="hero-word" style="--word-delay: 0ms">Custom</span>
+            <span class="hero-word" style="--word-delay: 80ms">Web</span>
+            <span class="hero-word" style="--word-delay: 160ms">Applications</span>
+            <span class="hero-word" style="--word-delay: 240ms">Built</span>
+            <span class="hero-word" style="--word-delay: 320ms">for</span>
+            <span class="text-brand"><span class="hero-word" style="--word-delay: 400ms">Modern</span>
+            <span class="hero-word" style="--word-delay: 480ms">Organizations</span></span>
           </h1>
 
           <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl">
